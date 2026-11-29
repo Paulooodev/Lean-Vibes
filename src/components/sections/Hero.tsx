@@ -176,18 +176,6 @@ export function Hero(){
             className="mt-12 flex items-center justify-between border-t border-white/10 pt-6 text-xs text-muted"
             >
             <span className="uppercase tracking-[0.25em]">{siteConfig.cities}</span>
-            <span className="flex items-center gap-3 uppercase tracking-[0.25em]">
-                Scroll
-                <span className="relative h-8 w-px overflow-hidden bg-white/20">
-                {!reduce && (
-                    <motion.span
-                    className="absolute inset-x-0 top-0 h-3 bg-white"
-                    animate={{ y: ["-100%", "300%"] }}
-                    transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                )}
-                </span>
-            </span>
             </motion.div>
         </motion.div>
         </section> 
