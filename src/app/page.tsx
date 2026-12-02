@@ -4,6 +4,8 @@ import { RosterShowcase } from "@/components/sections/RosterShowcase";
 import { Marquee } from "@/components/ui/Marquee";
 import { ReleasesStrip } from "@/components/sections/ReleaseStrip";
 import { EthosSection } from "@/components/sections/EthosSection";
+import { ServicesPreview } from "@/components/sections/ServicesPreview";
+import { CtaBanner } from "@/components/sections/CtaBanner";
 
 export default function Home() {
   return (
@@ -13,6 +15,8 @@ export default function Home() {
     <RosterShowcase />
     <ReleasesStrip />
     <EthosSection />
+    <ServicesPreview />
+    <CtaBanner/>
     </>
   );
 }
