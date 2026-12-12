@@ -47,6 +47,7 @@ export const siteConfig = {
     //   legal: "legal@leanvibes.com",  
     //   privacy: "privacy@leanvibes.com",  
     // } 
+    // Make shift location
     locations: [
         { city: "Lagos", label: "Headquarters", address: "12 Admiralty Way, Lekki Phase 1, Lagos, Nigeria" }, 
     ] satisfies Location[],
