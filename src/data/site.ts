@@ -37,7 +37,7 @@ export const siteConfig = {
    tagline: "Sound for the culture. Built for the world.",
    description: 
         "LEAN VIBES is an independent record label developing, releasing and amplifying the next generation of African and global artists.",
-    // url: "https://leanvibezz.com",
+    // url: "https://leanvibes.com",
     city: "Lagos",
     // emails: {
     //   general: "hello@leanvibes.com",  
