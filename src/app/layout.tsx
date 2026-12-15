@@ -4,7 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/data/site";
 import { LoadingProvider } from "@/components/providers/LoadingProvider";
 import { NavBar } from "@/components/layout/Navbar";
-
+import { Footer } from "@/components/layout/Footer";
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
@@ -50,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <NavBar />
           {children}
+          <Footer />
         </LoadingProvider>
       </body>
     </html>

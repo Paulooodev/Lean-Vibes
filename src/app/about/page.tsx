@@ -141,7 +141,7 @@ export default function AboutPage() {
                                 alt={`Portrait of ${member.name}`}
                                 fill
                                 sizes="(min-width: 1024px) 25vw, 50vw"
-                                className="object-cover grayscale transition-all duration-700 ease-expo group-hover:scale-105 group-hover:grayscale-0"
+                                className="object-cover transition-all duration-700 ease-expo group-hover:scale-105 group-hover:grayscale-0"
                              />
                            </div> 
 

@@ -1,113 +1,165 @@
-import type { Metadata } from "next";
-import { StaggerContainer, StaggerItem } from "@/components/motion/StaggerContainer";
-import { CtaBanner } from "@/components/sections/CtaBanner";
-import { ServiceList } from "@/components/sections/ServiceList";
-import { PageHero } from "@/components/ui/PageHero";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
+import { SocialLinks } from "@/components/ui/SocialIcons";
+import { legalNav, mainNav, siteConfig } from "@/data/site";
 
-// ============================================
-// PAGE METADATA
-// ============================================
-export const metadata: Metadata = {
-  title: "Services",
-  description: "A&R, distribution, publishing, management, marketing and studio services for artists and partners.",
-};
+<Link href="/" aria-label={`${siteConfig.name} home`} className="relative z-10">
+  <Image
+      src="/logo2.png"
+      alt={`${siteConfig.name} logo`}
+      width={120}
+      height={600}
+      className="h-auto object-contain"
+      priority
+  />
+</Link>
 
-// ============================================
-// PROCESS STEPS
-// ============================================
+// Shared style for footer links
+const linkClass = "text-sm text-white/70 transition-colors duration-300 hover:text-white";
 
-// The 4-step process shown in the "How We Work" section
-const process = [
-  { step: "01", title: "Discover", text: "We find singular voices through scouting, data and community." },
-  { step: "02", title: "Develop", text: "Sound, story and strategy are refined in our studios and camps." },
-  { step: "03", title: "Deploy", text: "Global rollouts across DSPs, press, social and live." },
-  { step: "04", title: "Scale", text: "Publishing, sync, touring and brand deals that keep the career growing." },
+export function Footer() {
+  // Current year for the copyright
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="relative border-t border-white/10 bg-ink-800">
+      <div className="container-x">
+        
+        {/* ========== TOP SECTION ========== */}
+        {/* Logo + description + email | Navigation columns */}
+        <div className="grid gap-12 py-16 sm:grid-cols-2 sm:py-20 lg:grid-cols-12">
+          
+          {/* Brand column (logo, tagline, email) */}
+          <div className="sm:col-span-2 lg:col-span-5">
+            <Link href="/" aria-label={`${siteConfig.name} home`}>
+              <Logo />
+            </Link>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted">
+              {siteConfig.tagline} {siteConfig.description}
+            </p>
+            <a
+              href={`mailto:${siteConfig.emails.general}`}
+              className="mt-8 inline-block text-xl font-semibold tracking-tight transition-colors hover:text-accent sm:text-2xl"
+            >
+              {siteConfig.emails.general}
+            </a>
+          </div>
+
+          {/* Main navigation */}
+          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
+            <h3 className="eyebrow">Explore</h3>
+            <ul className="mt-5 space-y-3">
+              {mainNav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                    {/* Show badge (e.g. "Soon") if the nav item has one */}
+                    {item.badge && (
+                      <span className="ml-2 text-[10px] uppercase tracking-[0.15em] text-accent">
+                        {item.badge}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Legal links */}
+          <div className="lg:col-span-2">
+            <h3 className="eyebrow">Legal</h3>
+            <ul className="mt-5 space-y-3">
+              {legalNav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Office locations */}
+          <div className="lg:col-span-2">
+            <h3 className="eyebrow">Offices</h3>
+            <ul className="mt-5 space-y-3">
+              {siteConfig.locations.map((loc) => (
+                <li key={loc.city} className="text-sm text-white/70">
+                  {loc.city} <span className="text-muted">· {loc.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* ========== SOCIAL LINKS ========== */}
+        <div className="flex flex-col gap-6 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="eyebrow">Follow the movement</p>
+          <SocialLinks />
+        </div>
+      </div>
+
+      {/* ========== BIG BRAND NAME ========== */}
+      {/* Giant faded text of the site name */}
+      <div aria-hidden="true" className="overflow-hidden border-t border-white/10">
+        <p className="select-none whitespace-nowrap bg-gradient-to-b from-white/15 to-white/0 bg-clip-text py-6 text-center text-[12.5vw] font-extrabold leading-[0.85] tracking-[-0.06em] text-transparent">
+          {siteConfig.name}
+        </p>
+      </div>
+
+      {/* ========== COPYRIGHT BAR ========== */}
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:justify-between">
+          <p>
+            © {year} {siteConfig.legalName}. All rights reserved.
+          </p>
+          <p>{siteConfig.cities}</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+
+
+
+import type { LucideIcon } from "lucide-react";
+import { Users, Flame, Globe, Landmark } from "lucide-react";
+import { unsplash } from "@/lib/utils";
+
+export type Pillar = { title: string; description: string; icon: LucideIcon };
+export type Milestone = { year: string; title: string; description: string };
+export type TeamMember = { name: string; role: string; image: string };
+
+export const pillars: Pillar[] = [
+  { title: "Artist First", description: "Fair deals, transparent accounting, and creative control that stays with the artist.", icon: Users },
+  { title: "Culture Forward", description: "We move with the streets, the clubs and the timeline, and we usually get there first.", icon: Flame },
+  { title: "Global by Design", description: "Every release is built for Lagos and for the world, from the very first session.", icon: Globe },
+  { title: "Built to Last", description: "We build catalogues and careers that last for decades.", icon: Landmark },
 ];
 
-// ============================================
-// SERVICES PAGE
-// ============================================
+export const milestones: Milestone[] = [
+  { year: "2016", title: "The Beginning", description: "Founded in a Lagos bedroom studio with one mic and one mission." },
+  { year: "2018", title: "First Gold Plaque", description: "Our debut flagship single certified gold across three markets." },
+  { year: "2020", title: "Global Distribution", description: "Direct DSP partnerships unlock 200+ territories." },
+  { year: "2022", title: "London Studio", description: "Opened our second creative hub in Shoreditch, East London." },
+  { year: "2024", title: "1 Billion Streams", description: "The roster passes one billion combined global streams." },
+  { year: "2025", title: "64 Countries", description: "LEAN VIBEZZ artists chart and tour across 64 countries." },
+];
 
-export default function ServicesPage() {
-  return (
-    <>
-      {/* Hero at the top */}
-      <PageHero
-        eyebrow="Services"
-        title={["Everything an artist", "needs. One roof."]}
-        description="Whether you're on our roster or a partner label, our services cover every stage of a modern music career, from the first demo to a world tour."
-      />
-
-      {/* Expandable list of all services */}
-      <section className="py-20 sm:py-28">
-        <div className="container-x">
-          <ServiceList />
-        </div>
-      </section>
-
-      {/* "How We Work" process section */}
-      <section className="border-y border-white/10 py-20 sm:py-28">
-        <div className="container-x">
-          <SectionHeading 
-            eyebrow="How We Work" 
-            title={["Discover. Develop.", "Deploy. Scale."]} 
-          />
-
-          {/* 4-column grid of process steps */}
-          <StaggerContainer className="mt-14 grid border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((p) => (
-              <StaggerItem key={p.step} className="border-b border-r border-white/10 p-6 sm:p-8">
-                {/* Big faded step number */}
-                <span className="text-5xl font-extrabold tracking-[-0.05em] text-white/10">
-                  {p.step}
-                </span>
-                <h3 className="mt-10 text-2xl font-semibold tracking-tight">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Call-to-action at the bottom */}
-      <CtaBanner
-        eyebrow="Let's Build"
-        title={["Ready to take your", "music global?"]}
-        description="Artists, managers, labels and brands: tell us what you're building and we'll show you how we can help."
-        primary={{ label: "Start a Conversation", href: "/contact" }}
-        secondary={{ label: "Submit a Demo", href: "/contact?type=demo" }}
-      />
-    </>
-  );
-}
+export const team: TeamMember[] = [
+  { name: "Tunde Adebayo", role: "Founder & CEO", image: unsplash("photo-1506794778202-cad84cf45f1d", 700, 900) },
+  { name: "Kemi Okonkwo", role: "President, A&R", image: unsplash("photo-1438761681033-6461ffad8d80", 700, 900) },
+  { name: "Marcus Hale", role: "Head of Global Distribution", image: unsplash("photo-1472099645785-5658abf4ff4e", 700, 900) },
+  { name: "Ada Nwosu", role: "Creative Director", image: unsplash("photo-1544005313-94ddf0286df2", 700, 900) },
+];
 
 
 
 
 
-import { Hero } from "@/components/sections/Hero";
-import { RosterShowcase } from "@/components/sections/RosterShowcase";
-import { ReleasesStrip } from "@/components/sections/ReleasesStrip";
-import { EthosSection } from "@/components/sections/EthosSection";
-import { ServicesPreview } from "@/components/sections/ServicesPreview";
-import { CtaBanner } from "@/components/sections/CtaBanner";
-import { Marquee } from "@/components/ui/Marquee";
-import { artists } from "@/data/artists";
 
-export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <Marquee items={artists.map((a) => a.name)} />
-      <RosterShowcase />
-      <ReleasesStrip />
-      <EthosSection />
-      <ServicesPreview />
-      <CtaBanner />
-    </>
-  );
-}
+
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CalendarDays, Disc3, Mail, MapPin, Newspaper, type LucideIcon } from "lucide-react";

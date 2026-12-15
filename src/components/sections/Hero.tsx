@@ -164,9 +164,9 @@ export function Hero(){
                     </span>
                   </motion.span>
                 </AnimatePresence> 
-                  <span className="mr-2 grid h-11 shrink-0 place-items-center rounded-full bg-accent transition-transform duration-500 group-hover:scale-110">
-                    <Play className="ml-0.5 h-4 w-4 fill-white" />
-                  </span>
+                <span className="mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent transition-transform duration-500 group-hover:scale-110">
+                  <Play className="ml-0.5 h-4 w-4 fill-white" />
+                </span>
                 </motion.a>
              </div>
 

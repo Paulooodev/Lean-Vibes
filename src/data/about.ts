@@ -23,7 +23,7 @@ export const team: TeamMember[] = [
     { name: "Timilehin Joseph Jolaoso", role: "Founder & CEO", image: unsplash("photo-1506794778202-cad84cf45f1d", 700, 900) },
     { name: "Ozurumba Kelechi", role: "Co-founder & COO", image: unsplash("photo-1438761681033-6461ffad8d80", 700, 900) },
     { name: "Oloyede Oluwapelumi", role: "Executive Producer", image: unsplash("photo-1472099645785-5658abf4ff4e", 700, 900) },
-    { name: "Oloyede Paul", role: "Head of Digital", image: unsplash("photo-1544005313-94ddf0286df2", 700, 900) }
+    { name: "Oloyede Paul", role: "Head of Digital & Data", image: unsplash("photo-1544005313-94ddf0286df2", 700, 900) }
 
 ]
 
