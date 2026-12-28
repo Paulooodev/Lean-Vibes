@@ -1,159 +1,109 @@
-import Link from "next/link";
-import { Logo } from "@/components/brand/Logo";
-import { SocialLinks } from "@/components/ui/SocialIcons";
-import { legalNav, mainNav, siteConfig } from "@/data/site";
 
-<Link href="/" aria-label={`${siteConfig.name} home`} className="relative z-10">
-  <Image
-      src="/logo2.png"
-      alt={`${siteConfig.name} logo`}
-      width={120}
-      height={600}
-      className="h-auto object-contain"
-      priority
-  />
-</Link>
+export type LegalSection = {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  list?: string[];
+};
 
-// Shared style for footer links
-const linkClass = "text-sm text-white/70 transition-colors duration-300 hover:text-white";
 
-export function Footer() {
-  // Current year for the copyright
-  const year = new Date().getFullYear();
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { PageHero } from "@/components/ui/PageHero";
+import { siteConfig } from "@/data/site";
+import { pad } from "@/lib/utils";
+
+export type LegalSection = {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  list?: string[];
+};
+
+type LegalLayoutProps = {
+  title: string;
+  intro: string;
+  lastUpdated: string;
+  sections: LegalSection[];
+};
+
+export function LegalLayout({ title, intro, lastUpdated, sections }: LegalLayoutProps) {
   return (
-    <footer className="relative border-t border-white/10 bg-ink-800">
-      <div className="container-x">
-        
-        {/* ========== TOP SECTION ========== */}
-        {/* Logo + description + email | Navigation columns */}
-        <div className="grid gap-12 py-16 sm:grid-cols-2 sm:py-20 lg:grid-cols-12">
-          
-          {/* Brand column (logo, tagline, email) */}
-          <div className="sm:col-span-2 lg:col-span-5">
-            <Link href="/" aria-label={`${siteConfig.name} home`}>
-              <Logo />
-            </Link>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted">
-              {siteConfig.tagline} {siteConfig.description}
-            </p>
-            <a
-              href={`mailto:${siteConfig.emails.general}`}
-              className="mt-8 inline-block text-xl font-semibold tracking-tight transition-colors hover:text-accent sm:text-2xl"
-            >
-              {siteConfig.emails.general}
-            </a>
-          </div>
+    <>
+      <PageHero eyebrow={`Legal · Updated ${lastUpdated}`} title={[title]} description={intro} />
+      <section className="container-x py-16 sm:py-24">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <aside className="hidden lg:col-span-3 lg:block">
+            <nav aria-label="On this page" className="sticky top-28">
+              <p className="eyebrow">On this page</p>
+              <ol className="mt-5 space-y-1 border-l border-white/10">
+                {sections.map((s, i) => (
+                  <li key={s.id}>
+                    <a
+                      href={`#${s.id}`}
+                      className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-accent hover:text-white"
+                    >
+                      {pad(i + 1)}. {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
 
-          {/* Main navigation */}
-          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
-            <h3 className="eyebrow">Explore</h3>
-            <ul className="mt-5 space-y-3">
-              {mainNav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
-                    {item.label}
-                    {/* Show badge (e.g. "Soon") if the nav item has one */}
-                    {item.badge && (
-                      <span className="ml-2 text-[10px] uppercase tracking-[0.15em] text-accent">
-                        {item.badge}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <article className="max-w-3xl lg:col-span-8 lg:col-start-5">
+            {sections.map((s, i) => (
+              <section key={s.id} id={s.id} className="scroll-mt-28 border-t border-white/10 py-10 first:border-t-0 first:pt-0">
+                <h2 className="flex items-baseline gap-4 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  <span className="text-sm tabular-nums text-accent">{pad(i + 1)}</span>
+                  {s.title}
+                </h2>
+                {s.paragraphs.map((p, j) => (
+                  <p key={j} className="mt-5 text-[15px] font-light leading-[1.85] text-white/70">
+                    {p}
+                  </p>
+                ))}
+                {s.list && (
+                  <ul className="mt-5 space-y-3">
+                    {s.list.map((item) => (
+                      <li key={item} className="flex gap-3 text-[15px] font-light leading-relaxed text-white/70">
+                        <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
 
-          {/* Legal links */}
-          <div className="lg:col-span-2">
-            <h3 className="eyebrow">Legal</h3>
-            <ul className="mt-5 space-y-3">
-              {legalNav.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Office locations */}
-          <div className="lg:col-span-2">
-            <h3 className="eyebrow">Offices</h3>
-            <ul className="mt-5 space-y-3">
-              {siteConfig.locations.map((loc) => (
-                <li key={loc.city} className="text-sm text-white/70">
-                  {loc.city} <span className="text-muted">· {loc.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="mt-6 border border-white/10 bg-ink-800 p-6 text-sm text-muted sm:p-8">
+              Questions about this document? Contact{" "}
+              <a href={`mailto:${siteConfig.emails.legal}`} className="text-white underline-offset-4 hover:underline">
+                {siteConfig.emails.legal}
+              </a>
+              .
+            </div>
+          </article>
         </div>
-
-        {/* ========== SOCIAL LINKS ========== */}
-        <div className="flex flex-col gap-6 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="eyebrow">Follow the movement</p>
-          <SocialLinks />
-        </div>
-      </div>
-
-      {/* ========== BIG BRAND NAME ========== */}
-      {/* Giant faded text of the site name */}
-      <div aria-hidden="true" className="overflow-hidden border-t border-white/10">
-        <p className="select-none whitespace-nowrap bg-gradient-to-b from-white/15 to-white/0 bg-clip-text py-6 text-center text-[12.5vw] font-extrabold leading-[0.85] tracking-[-0.06em] text-transparent">
-          {siteConfig.name}
-        </p>
-      </div>
-
-      {/* ========== COPYRIGHT BAR ========== */}
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:justify-between">
-          <p>
-            © {year} {siteConfig.legalName}. All rights reserved.
-          </p>
-          <p>{siteConfig.cities}</p>
-        </div>
-      </div>
-    </footer>
+      </section>
+    </>
   );
 }
-
-
-
-
-import type { LucideIcon } from "lucide-react";
-import { Users, Flame, Globe, Landmark } from "lucide-react";
-import { unsplash } from "@/lib/utils";
-
-export type Pillar = { title: string; description: string; icon: LucideIcon };
-export type Milestone = { year: string; title: string; description: string };
-export type TeamMember = { name: string; role: string; image: string };
-
-export const pillars: Pillar[] = [
-  { title: "Artist First", description: "Fair deals, transparent accounting, and creative control that stays with the artist.", icon: Users },
-  { title: "Culture Forward", description: "We move with the streets, the clubs and the timeline, and we usually get there first.", icon: Flame },
-  { title: "Global by Design", description: "Every release is built for Lagos and for the world, from the very first session.", icon: Globe },
-  { title: "Built to Last", description: "We build catalogues and careers that last for decades.", icon: Landmark },
-];
-
-export const milestones: Milestone[] = [
-  { year: "2016", title: "The Beginning", description: "Founded in a Lagos bedroom studio with one mic and one mission." },
-  { year: "2018", title: "First Gold Plaque", description: "Our debut flagship single certified gold across three markets." },
-  { year: "2020", title: "Global Distribution", description: "Direct DSP partnerships unlock 200+ territories." },
-  { year: "2022", title: "London Studio", description: "Opened our second creative hub in Shoreditch, East London." },
-  { year: "2024", title: "1 Billion Streams", description: "The roster passes one billion combined global streams." },
-  { year: "2025", title: "64 Countries", description: "LEAN VIBEZZ artists chart and tour across 64 countries." },
-];
-
-export const team: TeamMember[] = [
-  { name: "Tunde Adebayo", role: "Founder & CEO", image: unsplash("photo-1506794778202-cad84cf45f1d", 700, 900) },
-  { name: "Kemi Okonkwo", role: "President, A&R", image: unsplash("photo-1438761681033-6461ffad8d80", 700, 900) },
-  { name: "Marcus Hale", role: "Head of Global Distribution", image: unsplash("photo-1472099645785-5658abf4ff4e", 700, 900) },
-  { name: "Ada Nwosu", role: "Creative Director", image: unsplash("photo-1544005313-94ddf0286df2", 700, 900) },
-];
-
 
 
 

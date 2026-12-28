@@ -35,7 +35,7 @@ export type Artist = {
 const DSP_PLACEHOLDER: DSPLinks = {
     spotify: "https://open.spotify.com/",
     appleMusic: "https://music.apple.com/",
-    youtube: "https://youtube.com/",    
+    youtube: "https://music.youtube.com/",    
 };
 
 export const artists: Artist[] = [
