@@ -59,6 +59,7 @@ export function LegalLayout({ title, intro, lastUpdated, sections }: LegalLayout
                         {s.list.map((item) => (
                           <li key={item} className="flex gap-3 text-[15px] font-light leading-relaxed text-white/70">
                             <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                            {item}
                           </li>
                         ))}
                       </ul>

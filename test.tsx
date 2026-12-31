@@ -1,107 +1,137 @@
-
-export type LegalSection = {
-  id: string;
-  title: string;
-  paragraphs: string[];
-  list?: string[];
-};
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-import { PageHero } from "@/components/ui/PageHero";
+import type { Metadata } from "next";
+import { LegalLayout, type LegalSection } from "@/components/legal/LegalLayout";
 import { siteConfig } from "@/data/site";
-import { pad } from "@/lib/utils";
 
-export type LegalSection = {
-  id: string;
-  title: string;
-  paragraphs: string[];
-  list?: string[];
+// Page metadata for SEO
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: `How ${siteConfig.name} collects, uses and protects your personal data.`,
 };
 
-type LegalLayoutProps = {
-  title: string;
-  intro: string;
-  lastUpdated: string;
-  sections: LegalSection[];
-};
+// PLACEHOLDER CONTENT — get a lawyer to review this before going live
+const sections: LegalSection[] = [
+  {
+    id: "introduction",
+    title: "Introduction",
+    paragraphs: [
+      // Hint: short intro explaining who you are and what this policy covers
+      `${siteConfig.legalName} ("${siteConfig.name}", "we", "us") respects your privacy. This Privacy Policy explains how we collect, use, share and protect personal information when you visit our website, join a waitlist, submit a demo or contact us.`,
+    ],
+  },
+  {
+    id: "information-we-collect",
+    title: "Information We Collect",
+    paragraphs: ["We collect information you give us directly and information collected automatically when you use the site."],
+    list: [
+      // Hint: list the types of data you collect
+      "Contact details such as your name and email address, provided through forms or waitlists.",
+      "Inquiry content, including messages, demo links and any creative materials you share.",
+      // Add more items here if needed
+    ],
+  },
+  {
+    id: "how-we-use",
+    title: "How We Use Your Information",
+    paragraphs: ["We use personal information to:"],
+    list: [
+      // Hint: list the reasons you use the data
+      "Respond to inquiries and route messages to the appropriate team.",
+      "Review demo submissions and evaluate potential artist or partner relationships.",
+      // Complete the rest of the list
+    ],
+  },
+  {
+    id: "demo-submissions",
+    title: "Demo Submissions & Creative Materials",
+    paragraphs: [
+      // Hint: explain how you handle demos and how long you keep them
+      "When you submit a demo or creative material, we use the information you provide only to review your submission and contact you about it.",
+      // Add second paragraph about retention / deletion if you want
+    ],
+  },
+  {
+    id: "cookies",
+    title: "Cookies & Tracking",
+    paragraphs: [
+      // Hint: mention essential cookies + analytics (and consent if required)
+      "We use essential cookies to make the site work. You can control cookies through your browser settings.",
+    ],
+  },
+  {
+    id: "sharing",
+    title: "Sharing & Third Parties",
+    paragraphs: [
+      // Hint: say you don't sell data, and list who you might share with
+      "We do not sell your personal information.",
+    ],
+  },
+  {
+    id: "retention",
+    title: "Data Retention",
+    paragraphs: [
+      // Hint: how long you keep data
+      "We keep personal information only as long as necessary for the purposes described here, or as required by law.",
+    ],
+  },
+  {
+    id: "your-rights",
+    title: "Your Rights",
+    paragraphs: ["Depending on where you live, you may have the right to:"],
+    list: [
+      // Hint: list user rights (access, delete, etc.)
+      "Access the personal information we hold about you.",
+      "Request correction or deletion of your data.",
+      // Add more rights
+    ],
+  },
+  {
+    id: "international",
+    title: "International Transfers",
+    paragraphs: [
+      // Hint: mention that data may move between countries
+      "We operate in multiple countries, so your data may be processed across borders.",
+    ],
+  },
+  {
+    id: "children",
+    title: "Children's Privacy",
+    paragraphs: [
+      // Hint: age limit for the site / demos
+      "This site is not directed at children under 13.",
+    ],
+  },
+  {
+    id: "security",
+    title: "Security",
+    paragraphs: [
+      "We use reasonable measures to protect your information. No method of transmission over the internet is 100% secure.",
+    ],
+  },
+  {
+    id: "changes",
+    title: "Changes to This Policy",
+    paragraphs: [
+      'We may update this policy from time to time. The "last updated" date at the top of this page shows when it was last revised.',
+    ],
+  },
+  {
+    id: "contact",
+    title: "Contact Us",
+    paragraphs: [
+      // Hint: privacy email + physical address
+      `For privacy requests, email ${siteConfig.emails.privacy} or write to us at ${siteConfig.locations[0].address}.`,
+    ],
+  },
+];
 
-export function LegalLayout({ title, intro, lastUpdated, sections }: LegalLayoutProps) {
+export default function PrivacyPolicyPage() {
   return (
-    <>
-      <PageHero eyebrow={`Legal · Updated ${lastUpdated}`} title={[title]} description={intro} />
-      <section className="container-x py-16 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <aside className="hidden lg:col-span-3 lg:block">
-            <nav aria-label="On this page" className="sticky top-28">
-              <p className="eyebrow">On this page</p>
-              <ol className="mt-5 space-y-1 border-l border-white/10">
-                {sections.map((s, i) => (
-                  <li key={s.id}>
-                    <a
-                      href={`#${s.id}`}
-                      className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-accent hover:text-white"
-                    >
-                      {pad(i + 1)}. {s.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </aside>
-
-          <article className="max-w-3xl lg:col-span-8 lg:col-start-5">
-            {sections.map((s, i) => (
-              <section key={s.id} id={s.id} className="scroll-mt-28 border-t border-white/10 py-10 first:border-t-0 first:pt-0">
-                <h2 className="flex items-baseline gap-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-                  <span className="text-sm tabular-nums text-accent">{pad(i + 1)}</span>
-                  {s.title}
-                </h2>
-                {s.paragraphs.map((p, j) => (
-                  <p key={j} className="mt-5 text-[15px] font-light leading-[1.85] text-white/70">
-                    {p}
-                  </p>
-                ))}
-                {s.list && (
-                  <ul className="mt-5 space-y-3">
-                    {s.list.map((item) => (
-                      <li key={item} className="flex gap-3 text-[15px] font-light leading-relaxed text-white/70">
-                        <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
-
-            <div className="mt-6 border border-white/10 bg-ink-800 p-6 text-sm text-muted sm:p-8">
-              Questions about this document? Contact{" "}
-              <a href={`mailto:${siteConfig.emails.legal}`} className="text-white underline-offset-4 hover:underline">
-                {siteConfig.emails.legal}
-              </a>
-              .
-            </div>
-          </article>
-        </div>
-      </section>
-    </>
+    <LegalLayout
+      title="Privacy Policy"
+      lastUpdated="January 2025" // Update this date when you finalize the content
+      intro="How we collect, use and protect your information when you use our website and services."
+      sections={sections}
+    />
   );
 }
 
